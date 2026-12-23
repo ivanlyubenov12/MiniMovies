@@ -21,6 +21,8 @@ export interface Library {
   list: Record<string, Entry & { addedAt: number }>
   /** show key -> "season:episode" strings */
   watched: Record<string, string[]>
+  /** Time of the last local change; used to decide which copy wins when syncing with an account. */
+  updatedAt?: number
 }
 
 const STORAGE_KEY = 'minimovies:library:v1'
@@ -39,14 +41,45 @@ function load(): Library {
 let state = load()
 const listeners = new Set<() => void>()
 
-function commit(next: Library) {
-  state = next
+function commit(next: Library, touch = true) {
+  state = touch ? { ...next, updatedAt: Date.now() } : next
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
   } catch {
     // storage full or blocked: keep in memory
   }
   listeners.forEach((l) => l())
+}
+
+export const emptyLibrary = (): Library => ({ history: {}, list: {}, watched: {} })
+export const getLibrary = () => state
+
+/** Overwrite the local library without counting it as a new local edit (used when syncing). */
+export const replaceLibrary = (next: Library) => commit(next, false)
+
+export function subscribeLibrary(l: () => void) {
+  listeners.add(l)
+  return () => {
+    listeners.delete(l)
+  }
+}
+
+/** Combine two libraries without losing anything: newest history entry wins, lists and watched episodes are unioned. */
+export function mergeLibraries(a: Library, b: Library): Library {
+  const history = { ...a.history }
+  for (const [k, p] of Object.entries(b.history)) {
+    if (!history[k] || p.updatedAt > history[k].updatedAt) history[k] = p
+  }
+  const watched: Library['watched'] = { ...a.watched }
+  for (const [k, marks] of Object.entries(b.watched)) {
+    watched[k] = [...new Set([...(watched[k] ?? []), ...marks])]
+  }
+  return {
+    history,
+    list: { ...b.list, ...a.list },
+    watched,
+    updatedAt: Math.max(a.updatedAt ?? 0, b.updatedAt ?? 0),
+  }
 }
 
 function subscribe(l: () => void) {

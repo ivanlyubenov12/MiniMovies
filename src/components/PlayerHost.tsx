@@ -40,7 +40,14 @@ export function PlayerHost() {
       className={`player-host ${full ? 'is-full' : 'is-mini'}`}
       style={full && rect ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : undefined}
     >
-      <iframe className="player-frame" title={`Playing ${session.title}`} allowFullScreen src={src} />
+      <iframe
+        className="player-frame"
+        title={`Playing ${session.title}`}
+        allowFullScreen
+        // Don't tell the embed which site it's on. If a title won't load, this is the first thing to relax ('strict-origin').
+        referrerPolicy="no-referrer"
+        src={src}
+      />
       {!full && (
         <div className="mini-bar">
           <span className="mini-title">

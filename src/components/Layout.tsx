@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useDebounce } from '../hooks/useDebounce'
+import { AccountButton } from './AccountButton'
 import { PlayerHost } from './PlayerHost'
 
 const links = [
@@ -48,6 +49,7 @@ export function Layout() {
             placeholder="Search movies and series"
             aria-label="Search movies and series"
           />
+          <AccountButton />
         </header>
         <Outlet />
       </div>

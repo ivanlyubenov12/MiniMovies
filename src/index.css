@@ -30,9 +30,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rail-link.is-active { color: var(--text); background: var(--raise); }
 .main { min-width: 0; }
 .topbar { position: sticky; top: 0; z-index: 20; padding: .9rem var(--pad); background: rgb(21 17 28 / .78); backdrop-filter: blur(10px); }
-.searchbox { width: min(100%, 26rem); padding: .6rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; }
+.topbar { display: flex; align-items: center; gap: 1rem; }
+.searchbox { flex: 1; max-width: 26rem; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; }
 .searchbox::placeholder { color: var(--muted); }
 .searchbox:focus { border-color: var(--lamp); outline: none; }
+
+/* account */
+.account { margin-left: auto; display: flex; align-items: center; gap: .75rem; }
+.account-email { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .85rem; }
+.btn-small { padding: .35rem 1rem; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.signin { width: min(92vw, 24rem); padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
+.signin::backdrop { background: rgb(10 7 14 / .75); backdrop-filter: blur(6px); }
+.signin h2 { font: 800 1.8rem/1 'Big Shoulders Display', sans-serif; margin-bottom: .5rem; }
+.signin label { display: block; margin-top: 1rem; font-size: .9rem; color: var(--muted); }
+.signin input { width: 100%; margin-top: .25rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.signin input:focus { border-color: var(--lamp); outline: none; }
+.signin .muted { font-size: .9rem; }
+.password-row { display: flex; gap: .5rem; align-items: flex-end; }
+.password-row input { flex: 1; min-width: 0; }
+.signin .hint { margin: .5rem 0 0; font-size: .8rem; }
+.turnstile { margin-top: 1rem; min-height: 65px; }
+.error { color: #ff8a8a; font-size: .9rem; }
 
 /* hero */
 .hero { position: relative; min-height: min(62vh, 34rem); margin-top: -4rem; display: flex; align-items: flex-end; overflow: hidden; background: var(--surface); }
